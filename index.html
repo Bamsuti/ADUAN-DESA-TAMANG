@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Pengaduan Desa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#F5F5DC] text-gray-800">
+
+<!-- NAVBAR -->
+<nav class="bg-green-800 text-white p-4 flex justify-between">
+  <h1 class="font-bold">Desa Tamang<p class="text-sm">
+    KABUPATEN SEKADAU PROVINSI KALIMANTAN BARAT
+      </p></h1>
+  <div class="space-x-4">
+    <a href="#" onclick="showPage('home')">Beranda</a>
+    <a href="#" onclick="showPage('form')">Pengaduan</a>
+    <a href="#" onclick="showPage('status')">Status Aduan</a>
+    <a href="#" onclick="showPage('login')">Login Admin</a>
+  </div>
+</nav>
+
+<!-- ========================= -->
+<!-- LANDING PAGE -->
+<!-- ========================= -->
+<section id="home" class="p-6">
+
+  <!-- HERO -->
+  <div class="bg-green-800 text-white rounded-xl p-10 text-center">
+    <h1 class="text-2xl md:text-4xl font-bold mb-4">
+      Sampaikan Keluhan dan Aspirasi Anda Secara Cepat dan Transparan
+    </h1>
+    <button onclick="showPage('form')" class="bg-yellow-500 px-6 py-2 rounded-lg m-2">Buat Pengaduan</button>
+    <button onclick="showPage('status')" class="bg-white text-green-800 px-6 py-2 rounded-lg m-2">Cek Status</button>
+  </div>
+<section class="mt-10 px-6">
+
+  <div class="bg-white rounded-2xl shadow-lg p-6 md:flex items-center gap-6">
+
+    <!-- FOTO KEPALA DESA -->
+    <div class="flex-shrink-0 text-center">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/common/49c4f7e2abbba76ceded587c9101f108.jpg"
+           class="w-40 h-40 object-cover rounded-xl mx-auto border-4 border-green-700">
+
+      <h3 class="mt-4 font-bold text-lg text-green-800">
+        HENDRIKUS AMIN
+      </h3>
+      <p class="text-sm text-gray-600">
+        Kepala Desa Tamang
+      </p>
+    </div>
+
+    <!-- SAMBUTAN -->
+    <div class="mt-1 md:mt-0">
+      <h2 class="text-xl font-bold text-green-900 mb-3">
+        Sambutan Kepala Desa
+      </h2>
+
+      <p class="text-gray-700 leading-relaxed text-justify">
+        SELAMAT DATANG DI WEBSITE RESMI DESA TAMANG. WEBSITE INI DIBANGUN UNTUK MEMPERMUDAH SISTEM DAN TATA KELOLA KERJA PEMERINTAH DESA TAMANG SERTA MEMPERMUDAH PENYAMPAIAN INFORMASI DI SETIAP AGENDA DAN KEGIATAN PEMERINTAH DESA TAMANG KEPADA MASYARAKAT AGAR TERBANGUN KETERBUKAAN.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="mt-10 px-6">
+
+  <h2 class="text-2xl font-bold text-green-900 text-center mb-6">
+    Struktur Organisasi Desa Tamang
+  </h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+
+    <!-- KEPALA DESA -->
+    <div class="bg-white rounded-2xl shadow-lg p-4 hover:scale-105 transition">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/common/49c4f7e2abbba76ceded587c9101f108.jpg"
+           class="w-32 h-32 object-cover rounded-full mx-auto border-4 border-green-700">
+
+      <h3 class="mt-4 font-bold text-green-800">
+        HENDRIKUS AMIN
+      </h3>
+      <p class="text-sm text-gray-600">
+        Kepala Desa
+      </p>
+    </div>
+
+    <!-- SEKRETARIS -->
+    <div class="bg-white rounded-2xl shadow-lg p-4 hover:scale-105 transition">
+      <img src="data:image/jpeg;base64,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"
+           class="w-32 h-32 object-cover rounded-full mx-auto border-4 border-green-700">
+
+      <h3 class="mt-4 font-bold text-green-800">
+        MARIANUS ALENG
+      </h3>
+      <p class="text-sm text-gray-600">
+        Sekretaris Desa
+      </p>
+    </div>
+
+    <!-- KAUR TU -->
+    <div class="bg-white rounded-2xl shadow-lg p-4 hover:scale-105 transition">
+      <img src="data:image/jpeg;base64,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"
+           class="w-32 h-32 object-cover rounded-full mx-auto border-4 border-green-700">
+
+      <h3 class="mt-4 font-bold text-green-800">
+        ARPAN
+      </h3>
+      <p class="text-sm text-gray-600">
+        Kaur Tata Usaha & Umum
+      </p>
+    </div>
+
+    <!-- KAUR KEUANGAN -->
+    <div class="bg-white rounded-2xl shadow-lg p-4 hover:scale-105 transition">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/staff/3ceb92e747498d1b9f942d047f5914f5.jpg"
+           class="w-32 h-32 object-cover rounded-full mx-auto border-4 border-green-700">
+
+      <h3 class="mt-4 font-bold text-green-800">
+        SALEH AMIN
+      </h3>
+      <p class="text-sm text-gray-600">
+        Kaur Keuangan
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- PROFIL -->
+  <div class="grid md:grid-cols-3 gap-4 mt-6">
+    <div class="bg-white p-4 rounded-xl shadow">
+      <h2 class="font-bold mb-2">Visi</h2>
+      <p class="text-sm">
+      MENJADIKAN DESA TAMANG YANG MANDIRI,SEJAHTERA,BERMARTABAT,BERKUALITAS, TRANSPARANS GUNA TERWUJUD NYA PROGRAM MASYARAKAT YANG ADIL,MAKMUR,SEJAHTERA DAN BERDAYA SAING SERTA HARMONIS DALAM KEHIDUPAN BERMASYARAKAT.
+      </p>
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+      <h2 class="font-bold mb-2">Misi</h2>
+      <ul class="text-sm list-disc ml-4">
+        <li>Memaksimalkan sistem Kerja Aaparatur Pemerintah Desa Sesuai Tugas,Fungsi dan Wewenang.</li>
+        <li>Menyelenggarakan Program Desa Berdasarkan Musyawarah Yang Termuat Dalam RPJMDesa,RKPDes dan APBDesa.</li>
+        <li>Melaksanakan Program Desa Dengan Transparan Terbuka dan Bertanggungjawab.</li>
+        <li>Meningktkan Pelayanan Kepada Masyarakat dari Yang Tidak Tau Sampai Mengerti dan Dari Yang Tidak Mampu Menjadi Mandiri Dengan Baik.</li>
+      </ul>
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+      <h2 class="font-bold mb-2">Sejarah Desa</h2>
+           <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/common/300_sekadaukab.png"
+     class="mt-3 w-19 h-20 object-contain rounded-lg">
+      <p class="text-sm">
+        Nama Desa Tamang Sendiri Berasal  Dari Nama Sebuah Kayu Yaitu Kayu Tamang,Dimana Kayu Hutan Ini Banyak Di Jumpai Di Daerah Ini,Desa Tamang Terbentuk Pada Tahun 2012 Dari Pemekaran Desa Cenayan Dan Terdiri Dari Dari Empat Dusun Yaitu Dusun Tamang,Dusun Lubang Landak,Dusun Sengkabang Dan Dusun Baa,Desa Tamang Sendiri Di Huni Oleh Suku Dayak Koman Dan Suku Dayak Yang Beragama Islam Yang Sering Di Sebut Senganan Mereka Menyebutnya Dirinya Orang Melayu,Dan Sebagian Lagi Adalah Orang Pendatang.
+      </p>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="mt-6">
+    <iframe class="w-full h-64 rounded-xl"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4050.401860830157!2d110.6783924743376!3d-0.41134793539839193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e0247c4bf92d40d%3A0x6d3e23e66d839157!2sKantor%20Desa%20Tamang!5e0!3m2!1sid!2sid!4v1779183857914!5m2!1sid!2sid">
+    </iframe>
+  </div>
+  <section class="mt-10 px-6">
+
+  <section class="mt-10 px-6">
+
+  <h2 class="text-2xl font-bold text-green-900 mb-6">
+    Berita Desa Tamang
+  </h2>
+
+  <!-- ===================== -->
+  <!-- BERITA 1 -->
+  <!-- ===================== -->
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden md:flex mb-6">
+
+    <!-- FOTO -->
+    <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/2536e945bc9b6bde053777264de2b75f.jpeg"
+         class="md:w-1/3 w-full h-60 object-cover">
+
+    <!-- KONTEN -->
+    <div class="p-6 flex flex-col justify-between">
+
+      <div>
+        <h3 class="text-xl font-bold text-green-800 mb-2">
+          Sosialisasi BSPS: Rumah Layak Huni Untuk Warga Tambang
+        </h3>
+
+        <p class="text-gray-700 text-sm text-justify">
+           Desa Tamang Gelar Sosialisasi BSPS untuk Tingkatkan Kualitas Hunian Warga Desa Tamang, Kecamatan Nanga Mahap, Kabupaten Sekadau, menggelar sosialisasi Bantuan Stimulan Perumahan Swadaya (BSPS) pada tanggal 20 April 2026. Acara ini bertujuan untuk memberikan informasi lengkap kepada masyarakat mengenai program BSPS...
+        </p>
+      </div>
+
+      <!-- FOOTER CARD -->
+      <div class="mt-4 flex flex-col md:flex-row justify-between items-start md:items-center">
+
+        <!-- KIRI -->
+        <div>
+          <button onclick="openModal(
+'Sosialisasi BSPS: Rumah Layak Huni Untuk Warga Tambang',
+`Desa Tamang Gelar Sosialisasi BSPS untuk Tingkatkan Kualitas Hunian Warga Desa Tamang, Kecamatan Nanga Mahap, Kabupaten Sekadau, menggelar sosialisasi Bantuan Stimulan Perumahan Swadaya (BSPS) pada tanggal 20 April 2026. 
+Acara ini bertujuan untuk memberikan informasi lengkap kepada masyarakat mengenai program BSPS, mekanisme pengajuan, serta persyaratan yang harus dipenuhi agar dapat memperoleh bantuan. Sosialisasi yang dilaksanakan di balai desa ini dihadiri oleh perangkat desa, tokoh masyarakat, serta warga Desa Tamang yang berminat untuk meningkatkan kualitas hunian mereka. Dalam kesempatan tersebut, narasumber dari Dinas Perumahan Rakyat dan Kawasan Permukiman Kabupaten Sekadau menjelaskan secara detail mengenai tujuan program BSPS, yaitu untuk membantu masyarakat berpenghasilan rendah agar memiliki rumah yang layak huni. Selain itu, dijelaskan pula mengenai besaran bantuan yang akan diberikan, serta bagaimana dana tersebut dapat dimanfaatkan untuk memperbaiki atau membangun rumah secara swadaya. Warga juga diberikan pemahaman mengenai pentingnya perencanaan yang matang sebelum memulai proses pembangunan, serta penggunaan bahan bangunan yang berkualitas agar rumah yang dibangun dapat bertahan lama. Antusiasme warga terlihat jelas dari banyaknya pertanyaan yang diajukan kepada narasumber. Pertanyaan-pertanyaan tersebut seputar persyaratan administrasi, proses verifikasi, serta teknis pelaksanaan pembangunan. Pihak desa berharap, dengan adanya sosialisasi ini, semakin banyak warga Desa Tamang yang memahami program BSPS dan termotivasi untuk mengajukan permohonan bantuan. Diharapkan, melalui program BSPS ini, kualitas hunian warga Desa Tamang dapat meningkat secara signifikan, sehingga dapat meningkatkan kesejahteraan dan kesehatan masyarakat secara keseluruhan. Pemerintah desa juga berkomitmen untuk terus mendampingi dan memfasilitasi warga dalam proses pengajuan dan pelaksanaan program BSPS. Penulis: Administrator`
+)"
+class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded text-sm">
+Administrator
+</button>
+          <p class="text-xs text-gray-500 mt-2">
+            Dilihat oleh Pengunjung
+          </p>
+        </div>
+
+        <!-- KANAN -->
+        <div class="text-sm text-gray-600 mt-3 md:mt-0">
+          27 April 2026
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== -->
+  <!-- BERITA 2 -->
+  <!-- ===================== -->
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden md:flex">
+
+    <!-- FOTO -->
+    <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/a6085185b28d0ded30d077c9c80e27f7.jpg"
+         class="md:w-1/3 w-full h-60 object-cover">
+
+    <!-- KONTEN -->
+    <div class="p-6 flex flex-col justify-between">
+
+      <div>
+        <h3 class="text-xl font-bold text-green-800 mb-2">
+          Monev Administrasi Desa Tamang: Tingkatkan Akuntabilitas
+        </h3>
+
+        <p class="text-gray-700 text-sm text-justify">
+        Desa Tamang Gelar Monev Administrasi Bersama Kecamatan Desa Tamang, Kecamatan Nanga Mahap, Kabupaten Sekadau, menyelenggarakan kegiatan Monitoring dan Evaluasi (Monev) Administrasi Umum dan Administrasi Keuangan pada tanggal 5 Februari 2026...
+        </p>
+      </div>
+
+      <!-- FOOTER CARD -->
+      <div class="mt-4 flex flex-col md:flex-row justify-between items-start md:items-center">
+
+        <!-- KIRI -->
+        <div>
+          <button onclick="openModal(
+'Monev Administrasi Desa Tamang: Tingkatkan Akuntabilitas',
+`Desa Tamang Gelar Monev Administrasi Bersama Kecamatan Desa Tamang, Kecamatan Nanga Mahap, Kabupaten Sekadau, menyelenggarakan kegiatan Monitoring dan Evaluasi (Monev) Administrasi Umum dan Administrasi Keuangan pada tanggal 5 Februari 2026.
+Kegiatan ini dilaksanakan oleh Tim Monev dari Kecamatan Nanga Mahap. Tujuan dari Monev ini adalah untuk memastikan pengelolaan administrasi di Desa Tamang berjalan sesuai dengan peraturan perundang-undangan yang berlaku. Tim Monev Kecamatan melakukan pemeriksaan terhadap berbagai dokumen administrasi, termasuk surat-menyurat, buku kas umum, laporan keuangan, dan dokumen pendukung lainnya. Proses Monev berlangsung secara interaktif, di mana Tim Monev memberikan arahan dan masukan kepada perangkat desa terkait perbaikan administrasi yang diperlukan. Perangkat desa pun aktif berdiskusi dan berkonsultasi mengenai berbagai permasalahan yang dihadapi dalam pengelolaan administrasi desa. Diharapkan, dengan adanya kegiatan Monev ini, kualitas pengelolaan administrasi di Desa Tamang dapat semakin meningkat, sehingga mendukung penyelenggaraan pemerintahan desa yang lebih efektif, efisien, dan akuntabel. Selain itu, kegiatan ini juga menjadi sarana untuk meningkatkan kapasitas perangkat desa dalam mengelola administrasi desa secara profesional. Penulis: Administrator`
+)"
+class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded text-sm">
+Administrator
+</button>
+          <p class="text-xs text-gray-500 mt-2">
+            Dilihat oleh Pengunjung
+          </p>
+        </div>
+
+        <!-- KANAN -->
+        <div class="text-sm text-gray-600 mt-3 md:mt-0">
+          5 Februari 2026
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+</section>
+  <!-- STATISTIK -->
+  <div class="grid md:grid-cols-4 gap-4 mt-6">
+    <div class="bg-green-700 text-white p-4 rounded-xl text-center">130<br>Laporan</div>
+    <div class="bg-yellow-500 text-white p-4 rounded-xl text-center">60<br>Diproses</div>
+    <div class="bg-green-500 text-white p-4 rounded-xl text-center">50<br>Selesai</div>
+    <div class="bg-gray-500 text-white p-4 rounded-xl text-center">20<br>Pending</div>
+  </div>
+
+</section>
+
+<section class="mt-10 px-6">
+
+  <h2 class="text-2xl font-bold text-green-900 mb-6 text-center">
+    Galeri Kegiatan Desa Tamang
+  </h2>
+
+  <!-- GRID GALERI -->
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <!-- ITEM 1 -->
+    <div class="relative group">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/2536e945bc9b6bde053777264de2b75f.jpeg"
+           class="w-full h-56 object-cover rounded-xl">
+
+      <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition">
+        <p class="text-white font-semibold">Musyawarah Desa</p>
+      </div>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="relative group">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/0bf21ba408afce1687e924fa0b6d5409.jpg"
+           class="w-full h-56 object-cover rounded-xl">
+
+      <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition">
+        <p class="text-white font-semibold">Gotong Royong</p>
+      </div>
+    </div>
+
+    <!-- ITEM 3 -->
+    <div class="relative group">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/358a23629653e3cd6c425de089bb794a.jpg"
+           class="w-full h-56 object-cover rounded-xl">
+
+      <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition">
+        <p class="text-white font-semibold">Kegiatan Pendidikan</p>
+      </div>
+    </div>
+
+    <!-- ITEM 4 -->
+    <div class="relative group">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/cd5d9c15e0a642789a30a52e774dd676.jpg"
+           class="w-full h-56 object-cover rounded-xl">
+
+      <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition">
+        <p class="text-white font-semibold">Pembangunan Jalan</p>
+      </div>
+    </div>
+
+    <!-- ITEM 5 -->
+    <div class="relative group">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/7c2e65af2ef75cdd64f5aa4241d197ed.jpg"
+           class="w-full h-56 object-cover rounded-xl">
+
+      <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition">
+        <p class="text-white font-semibold">Pelayanan Kesehatan</p>
+      </div>
+    </div>
+
+    <!-- ITEM 6 -->
+    <div class="relative group">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/berita/8b1da1b7eb05f14ac83d443b68b19982.jpg"
+           class="w-full h-56 object-cover rounded-xl">
+
+      <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center transition">
+        <p class="text-white font-semibold">Kegiatan Desa</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FORM PENGADUAN -->
+<!-- ========================= -->
+<section id="form" class="hidden p-6">
+  <div class="bg-white p-6 rounded-xl shadow max-w-xl mx-auto">
+    <h2 class="font-bold mb-4">Form Pengaduan</h2>
+
+    <input class="w-full p-2 border mb-2 rounded" placeholder="Nama">
+    <input class="w-full p-2 border mb-2 rounded" placeholder="NIK">
+    <input class="w-full p-2 border mb-2 rounded" placeholder="WhatsApp">
+
+    <select class="w-full p-2 border mb-2 rounded">
+      <option>Lingkungan</option>
+      <option>Pendidikan</option>
+      <option>Infrastruktur</option>
+      <option>Sosial</option>
+    </select>
+
+    <input class="w-full p-2 border mb-2 rounded" placeholder="Judul">
+    <textarea class="w-full p-2 border mb-2 rounded" placeholder="Deskripsi"></textarea>
+    <input class="w-full p-2 border mb-2 rounded" placeholder="Lokasi">
+    <input type="file" class="mb-2">
+
+    <button class="bg-green-700 text-white w-full py-2 rounded">Kirim</button>
+  </div>
+</section>
+
+<!-- ========================= -->
+<!-- STATUS -->
+<!-- ========================= -->
+<section id="status" class="hidden p-6">
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="font-bold mb-4">Status Pengaduan</h2>
+
+    <table class="w-full border">
+      <tr class="bg-green-700 text-white">
+        <th>No</th></th><th>Jenis</th><th>Masalah</th><th>Status</th>
+      </tr>
+      <tr>
+        <td>001</td><td>Infrastruktur</td><td>Jalanan Berlubang</td><td class="text-green-500">Diproses</td>
+      </tr>
+      <tr>
+        <td>002</td><td>Pendidikan</td><td>Anak-Anak SMK Tawuran </td><td class="text-yellow-500">Pending</td>
+      </tr>
+      <tr>
+        <td>003</td><td>Sosial</td><td>Pengemis Desa Semakin Meningkat</td><td class="text-green-500">Diproses</td>
+      </tr>
+      <tr>
+        <td>004</td><td>Lingkungan</td><td>Kebakaran Hutan</td><td class="text-yellow-500">Pending</td>
+      </tr>
+      <tr>
+        <td>005</td><td>Pendidikan</td><td>Kekerasan Terhadap Guru Honorer Di SMP Jaya Agung</td><td class="text-green-500">Diproses</td>
+      </tr>
+      <tr>
+        <td>006</td><td>Sosial</td><td>Lemahnya Tata Kelola PemerintahDesa</td><td class="text-yellow-500">Pending</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ========================= -->
+<!-- LOGIN -->
+<!-- ========================= -->
+<section id="login" class="hidden p-6">
+  <div class="bg-white p-6 rounded-xl shadow max-w-sm mx-auto text-center">
+    <h2 class="font-bold mb-4">Login Admin</h2>
+    <input class="w-full p-2 border mb-2 rounded" placeholder="Username">
+    <input type="password" class="w-full p-2 border mb-2 rounded" placeholder="Password">
+    <button onclick="showPage('dashboard')" class="bg-green-700 text-white w-full py-2 rounded">Login</button>
+  </div>
+</section>
+
+<!-- ========================= -->
+<!-- DASHBOARD -->
+<!-- ========================= -->
+<section id="dashboard" class="hidden flex">
+
+  <!-- SIDEBAR -->
+  <div class="w-64 bg-green-900 text-white min-h-screen p-4">
+    <ul>
+      <li onclick="showPage('dashboard')" class="mb-2 cursor-pointer">Dashboard</li>
+      <li onclick="showPage('validasi')" class="mb-2 cursor-pointer">Validasi</li>
+      <li onclick="showPage('saw')" class="mb-2 cursor-pointer">Penilaian SAW</li>
+      <li onclick="showPage('hasil')" class="mb-2 cursor-pointer">Hasil</li>
+      <li onclick="showPage('laporan')" class="mb-2 cursor-pointer">Laporan</li>
+    </ul>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="p-6 flex-1">
+    <h2 class="font-bold mb-4">Dashboard</h2>
+    <div class="grid grid-cols-3 gap-4">
+      <div class="bg-white p-4 rounded shadow">150 Laporan</div>
+      <div class="bg-white p-4 rounded shadow">75 Diproses</div>
+      <div class="bg-white p-4 rounded shadow">50 Selesai</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- VALIDASI -->
+<section id="validasi" class="hidden p-6">
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="font-bold mb-4">Validasi Pengaduan</h2>
+    <button class="bg-green-600 text-white px-4 py-2">Terima</button>
+    <button class="bg-red-600 text-white px-4 py-2">Tolak</button>
+  </div>
+</section>
+
+<!-- SAW -->
+<section id="saw" class="hidden p-6">
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="font-bold mb-4">Penilaian SAW</h2>
+    <table class="w-full border">
+      <tr><th>Kriteria</th><th>Skor</th></tr>
+      <tr><td>Urgensi</td><td><input type="number"></td></tr>
+      <tr><td>Dampak</td><td><input type="number"></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- HASIL -->
+<section id="hasil" class="hidden p-6">
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="font-bold mb-4">Ranking Prioritas</h2>
+    <table class="w-full border">
+      <tr><th>No</th><th>Skor</th></tr>
+      <tr><td>1</td><td>0.9</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- LAPORAN -->
+<section id="laporan" class="hidden p-6">
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="font-bold mb-4">Laporan</h2>
+    <button class="bg-yellow-500 px-4 py-2 rounded">Export PDF</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-green-900 text-white mt-10">
+  
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-8">
+
+    <!-- LOGO + IDENTITAS -->
+    <div class="flex gap-4">
+      <img src="https://cdn.digitaldesa.id/uploads/profil/61.09.04.2012/common/300_sekadaukab.png"
+     class="mt-0 w-20 h-20 object-contain rounded-lg">
+
+      <div>
+        <h3 class="font-bold text-lg">Pemerintah Desa Tamang</h3>
+        <p class="text-sm mt-2 leading-relaxed">
+          Jl. Lintas Koman No.01 Dusun Tamang<br>
+          Desa Tamang, Kecamatan Nanga Mahap<br>
+          Kabupaten Sekadau, Kalimantan Barat 79585
+        </p>
+      </div>
+    </div>
+
+    <!-- HUBUNGI KAMI -->
+    <div>
+      <h3 class="font-bold mb-3">Hubungi Kami</h3>
+
+      <p class="flex items-center gap-2 text-sm mb-2">
+        📞 089534217655
+      </p>
+
+      <p class="flex items-center gap-2 text-sm mb-2">
+        ✉️ desatamang3322@gmail.com
+      </p>
+
+      <p class="flex items-center gap-2 text-sm">
+        ▶️ Desa Tamang Aman Jaya
+      </p>
+    </div>
+
+    <!-- NOMOR PENTING -->
+    <div>
+      <h3 class="font-bold mb-3">Nomor Telepon Penting</h3>
+
+      <a href="https://wa.me/6289534217655" target="_blank"
+        class="block bg-yellow-500 hover:bg-yellow-600 text-black text-center py-2 rounded mb-2">
+        Kepala Desa
+      </a>
+
+      <a href="https://wa.me/6281234567890" target="_blank"
+        class="block bg-yellow-500 hover:bg-yellow-600 text-black text-center py-2 rounded mb-2">
+        Sekretaris Desa
+      </a>
+
+      <a href="https://wa.me/6289876543210" target="_blank"
+        class="block bg-yellow-500 hover:bg-yellow-600 text-black text-center py-2 rounded">
+        Operator Desa
+      </a>
+    </div>
+
+    <!-- LINK WEBSITE -->
+    <div>
+      <h3 class="font-bold mb-3">Website Desa</h3>
+
+      <a href="https://tamang.digitaldesa.id/" target="_blank"
+        class="block bg-green-700 hover:bg-green-800 text-center py-2 rounded">
+        Website Resmi
+      </a>
+    </div>
+
+  </div>
+
+  <!-- COPYRIGHT -->
+  <div class="text-center text-sm bg-green-800 py-3">
+    © 2026 Powered by PT Digital Desa Indonesia
+  </div>
+
+  <div id="modalBerita" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+
+  <div class="bg-white max-w-3xl w-full p-6 rounded-xl shadow-lg overflow-y-auto max-h-[80vh] relative">
+
+    <!-- TOMBOL CLOSE -->
+    <button onclick="closeModal()"
+      class="absolute top-2 right-3 text-red-500 text-xl">
+      ✖
+    </button>
+
+    <!-- JUDUL -->
+    <h2 id="modalJudul" class="text-xl font-bold text-green-800 mb-4"></h2>
+
+    <!-- ISI -->
+    <p id="modalIsi" class="text-gray-700 text-justify text-sm leading-relaxed whitespace-pre-line"></p>
+
+  </div>
+
+</div>
+
+</footer>
+<!-- SCRIPT -->
+<script>
+function showPage(page) {
+  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+function openModal(judul, isi) {
+  document.getElementById("modalJudul").innerText = judul;
+  document.getElementById("modalIsi").innerText = isi;
+
+  const modal = document.getElementById("modalBerita");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeModal() {
+  document.getElementById("modalBerita").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
